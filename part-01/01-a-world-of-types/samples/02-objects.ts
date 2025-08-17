@@ -4,28 +4,30 @@
     name: string;
     population: number;
     country: string;
+    averageTemperature?: number;
   };
 
   let berlin: City = {
-    name: 'Berlin',
+    name: "Berlin",
     population: 3769495,
-    country: 'Germany'
+    country: "Germany",
   };
 
   // Missing `City` type property `country`
   // Error: Property 'country' is missing in type '{ name: string; population: number; }' but required in type 'City'.
   let tokyo: City = {
-    name: 'Tokyo',
-    population: 13929286
+    name: "Tokyo",
+    population: 13929286,
+    country: "Japan",
   };
 
   // Property which doesn't exist in `City` type
   // Error: Object literal may only specify known properties, and 'averageTemperature' does not exist in type 'City'.
   let rome: City = {
-    name: 'Rome',
+    name: "Rome",
     population: 2870500,
-    country: 'Italy',
-    averageTemperature: 20
+    country: "Italy",
+    averageTemperature: 20,
   };
 }
 
@@ -35,17 +37,17 @@
     name: string;
     population?: number;
     country: string;
-  }
+  };
 
   let losAngeles: City = {
-    name: 'Los Angeles',
-    country: 'United States'
+    name: "Los Angeles",
+    country: "United States",
   };
 
   let sydney: City = {
-    name: 'Sydney',
+    name: "Sydney",
     population: 5312163,
-    country: 'Australia'
+    country: "Australia",
   };
 }
 
@@ -55,16 +57,16 @@
     readonly name: string;
     population: number;
     country: string;
-  }
+  };
 
   let amsterdam: City = {
-    name: 'Amsterdam',
+    name: "Amsterdam",
     population: 821752,
-    country: 'Netherlands'
+    country: "Netherlands",
   };
 
   // Error: Cannot assign to 'name' because it is a read-only property
-  amsterdam.name = 'Rotterdam';
+  amsterdam.country = "Rotterdam";
 
   amsterdam.population = 651446;
 }
@@ -75,27 +77,29 @@
     name: string;
     population: number;
     country: string;
+    language?: string;
   }
 
   let newYork: City = {
-    name: 'New York',
+    name: "New York",
     population: 8537673,
-    country: 'United States'
+    country: "United States",
   };
 
   // Missing `City` interface property `population`
   // Error: Property 'population' is missing in type '{ name: string; country: string; }' but required in type 'City'.
   let london: City = {
-    name: 'London',
-    country: 'United Kingdom'
+    name: "London",
+    population: 9313135,
+    country: "United Kingdom",
   };
 
   // Property which doesn't exist in `City` interface
   // Error: Object literal may only specify known properties, and 'language' does not exist in type 'City'.
   let paris: City = {
-    name: 'Paris',
+    name: "Paris",
     population: 2140526,
-    country: 'France',
-    language: 'French'
+    country: "France",
+    language: "French",
   };
 }
