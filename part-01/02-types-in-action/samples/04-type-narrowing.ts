@@ -23,7 +23,7 @@
     }
   }
 
-  function outputLocation(location: City | string) {
+  function outputLocation(location: City | string | number) {
     if (location instanceof City) {
       console.log(location.name);
     } else {
@@ -82,7 +82,7 @@
 {
   // -- string --
   {
-    function capitalizeString(value?: string) {
+    function capitalizeString(value?: string | number) {
       if (typeof value === "string") {
         return value.toUpperCase();
       }
@@ -95,7 +95,7 @@
 
   // -- number --
   {
-    function formatNumber(value?: number) {
+    function formatNumber(value?: number | string) {
       if (typeof value === "number") {
         return value.toLocaleString();
       }
@@ -108,7 +108,7 @@
 
   // -- bigint --
   {
-    function bigIntToString(value?: bigint) {
+    function bigIntToString(value?: bigint | number) {
       if (typeof value === "bigint") {
         return value.toString();
       }
@@ -121,7 +121,7 @@
 
   // -- boolean --
   {
-    function booleanToString(value?: boolean) {
+    function booleanToString(value?: boolean | string) {
       if (typeof value === "boolean") {
         return value.toString();
       }
@@ -134,7 +134,7 @@
 
   // -- symbol --
   {
-    function getSymbolDescription(value?: symbol) {
+    function getSymbolDescription(value?: symbol | string) {
       if (typeof value === "symbol") {
         return value.description;
       }
@@ -161,40 +161,42 @@
 
   // -- function --
   {
-    function runCallback(callback?: (message: string) => void) {
+    function runCallback(callback?: ((message: string) => void) | string) {
       if (typeof callback === "function") {
         callback("Callback has been run");
+      } else {
+        console.log("not a callback function", callback);
       }
+
+      runCallback();
+      runCallback((message) => console.log(message));
+      runCallback("callback");
     }
 
-    runCallback();
-    runCallback((message) => console.log(message));
-    runCallback("callback");
-  }
-
-  // -- array --
-  {
-    function arrayToString(value?: number[]) {
-      if (Array.isArray(value)) {
-        return value.join(", ");
+    // -- array --
+    {
+      function arrayToString(value?: number[] | string) {
+        if (Array.isArray(value)) {
+          return value.join(", ");
+        }
       }
+
+      arrayToString();
+      arrayToString([1, 2, 3]);
+      arrayToString("1, 2, 3");
     }
 
-    arrayToString();
-    arrayToString([1, 2, 3]);
-    arrayToString("1, 2, 3");
-  }
-
-  // -- object --
-  {
-    function getObjectKeys(obj?: Record<string, any>) {
-      if (typeof obj === "object") {
-        return Object.keys(obj);
+    // -- object --
+    {
+      function getObjectKeys(obj?: Record<string, any> | string) {
+        if (typeof obj === "object") {
+          return Object.keys(obj);
+        }
       }
-    }
 
-    getObjectKeys();
-    getObjectKeys({ key1: "value 1", key2: "value 2" });
-    getObjectKeys("key1: value 1, key2: value 2");
+      getObjectKeys();
+      getObjectKeys({ key1: "value 1", key2: "value 2" });
+      getObjectKeys("key1: value 1, key2: value 2");
+    }
   }
 }
